@@ -1,0 +1,50 @@
+name: update
+
+on:
+  schedule:
+    # Every 6 hours, off the top of the hour. GitHub warns that scheduled
+    # runs can be delayed or dropped under load, especially at the start
+    # of an hour.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Allow moving to a lower version than the one in releases.json"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run update.sh
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ./update.sh --force
+          else
+            ./update.sh
+          fi
+
+      - name: Commit and push if releases.json changed
+        run: |
+          if git diff --quiet -- releases.json; then
+            echo "releases.json unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "418982982+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          versions="$(jq -r '[to_entries[] | "\(.key) to \(.value.version)"] | join(", ")' releases.json)"
+          git commit -m "chore: update $versions"
+          git push

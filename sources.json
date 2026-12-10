@@ -1,0 +1,6 @@
+{
+  "hex": {
+    "repo": "anomalyco/hex",
+    "asset_regex": "^hex-(?<version>.+)-linux-x64\\.deb$"
+  }
+}
