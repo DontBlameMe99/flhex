@@ -2,10 +2,10 @@ name: update
 
 on:
   schedule:
-    # Every 6 hours, off the top of the hour. GitHub warns that scheduled
-    # runs can be delayed or dropped under load, especially at the start
-    # of an hour.
-    - cron: "17 */6 * * *"
+    # Poll hourly, off the top of the hour. GitHub warns that scheduled
+    # runs can be delayed or dropped under load, so hourly polling gives
+    # more chances for a delayed slot to still land soon after a release.
+    - cron: "37 * * * *"
   workflow_dispatch:
     inputs:
       force:
