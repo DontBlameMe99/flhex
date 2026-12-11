@@ -1,7 +1,7 @@
 {
   "hex": {
-    "version": "3.8.0",
-    "url": "https://github.com/anomalyco/hex/releases/download/v3.8.0/hex-3.8.0-linux-x64.deb",
-    "sha256": "8c40e0cefcc7270635864b10265f498ecb2de1d93eb61e4d1594fa66ba503666"
+    "version": "3.8.1",
+    "url": "https://github.com/anomalyco/hex/releases/download/v3.8.1/hex-3.8.1-linux-x64.deb",
+    "sha256": "e33f0a1b6560252a5260bb7f34568377037836c2a13679be626966ce4ccae366"
   }
 }
