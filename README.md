@@ -2,16 +2,6 @@
 
 This repo tracks the latest stable Linux release of [anomalyco/hex](https://github.com/anomalyco/hex) and publishes its download URL, version, and SHA256 hash as JSON in `releases.json`.
 
-```json
-{
-  "hex": {
-    "version": "3.7.0",
-    "url": "https://github.com/anomalyco/hex/releases/download/v3.7.0/hex-3.7.0-linux-x64.deb",
-    "sha256": "305440e11a2e9282f86fca9f3622072b05cf8ee4f71b2f42dd0781120a43f2a8"
-  }
-}
-```
-
 A Nix flake consumes this repo as a locked, non-flake input. Running `nix flake update releases` in that flake then moves hex to the newest tracked release with no manual pinning.
 
 ## Why this repo exists
